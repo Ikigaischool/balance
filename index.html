@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Өмір Балансы Ойыны</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .game-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .game-board {
+            position: relative;
+            width: 900px;
+            height: 600px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #e2e8f0;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .outer-track {
+            position: absolute;
+            width: 95%;
+            height: 95%;
+            border: 10px solid #cbd5e1;
+        }
+
+        .inner-track {
+            position: absolute;
+            width: 60%;
+            height: 60%;
+            border: 10px solid #94a3b8;
+            transition: all 0.5s ease-in-out;
+        }
+
+        .outer-track.active {
+            transform: scale(1);
+        }
+
+        .inner-track.active {
+            transform: scale(1);
+        }
+        
+        .board-square {
+            position: absolute;
+            width: 90px;
+            height: 60px;
+            background-color: #ffffff;
+            border: 2px solid #64748b;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-size: 11px;
+            padding: 5px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s, background-color 0.2s, border-color 0.2s;
+            cursor: pointer;
+        }
+        
+        .board-square.current-pos {
+            background-color: #38a169;
+            color: white;
+            border-color: #276749;
+            transform: scale(1.1);
+        }
+
+        .start-text {
+            position: absolute;
+            bottom: 5%;
+            right: 5%;
+            transform: translate(50%, 50%);
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1e293b;
+        }
+
+        .center-content {
+            position: relative;
+            text-align: center;
+            padding: 16px;
+            max-width: 250px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: all 0.5s ease-in-out;
+        }
+
+        .player-figure {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background-color: #ef4444;
+            border: 2px solid #b91c1c;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: left 0.5s, top 0.5s;
+            z-index: 20;
+        }
+
+        .player-info {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 400px;
+            text-align: left;
+        }
+
+        .dice-button {
+            padding: 12px 24px;
+            font-size: 1.25rem;
+            font-weight: bold;
+            background-color: #3b82f6;
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.2s ease-in-out;
+        }
+        .dice-button:hover {
+            background-color: #2563eb;
+            transform: translateY(-2px);
+        }
+        .dice-button:disabled {
+            background-color: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+        .modal-content {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-display {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #f7fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            width: 90%;
+            z-index: 50;
+            display: none; /* Initially hidden */
+        }
+        .card-list-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .card-list {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            width: 100%;
+            max-width: 550px;
+            height: 300px;
+            overflow-y: auto;
+        }
+        .card-item {
+            border: 1px solid #e2e8f0;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        .card-item h4 {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #1e293b;
+        }
+        .card-item p {
+            font-size: 0.9rem;
+            color: #475569;
+        }
+        .card-item ul {
+            font-size: 0.8rem;
+            color: #64748b;
+            list-style-type: none;
+            padding-left: 0;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <div class="game-container">
+        <h1 class="text-3xl font-bold text-gray-800 mb-4 mt-8">Өмір Балансы Ойыны</h1>
+
+        <div class="game-board" id="game-board">
+            <!-- Сыртқы трек - Табыс (Financial Freedom) -->
+            <div class="outer-track" id="outer-track"></div>
+            <!-- Ішкі трек - Күнделікті өмір (Rat Race) -->
+            <div class="inner-track active" id="inner-track">
+                 <div class="start-text">БАСТАУ</div>
+            </div>
+            
+            <div class="center-content transition-all duration-500 ease-in-out" id="center-content">
+                <h2 class="text-2xl font-bold mb-4">"Күнделікті өмір" шеңберінен шығу шарты</h2>
+                <ul class="text-left space-y-2 text-sm">
+                    <li><span class="font-semibold text-blue-600">Ақша:</span> 700 ұпай</li>
+                    <li><span class="font-semibold text-green-600">Денсаулық:</span> 70 ұпай</li>
+                    <li><span class="font-semibold text-purple-600">Уақыт:</span> 70 ұпай</li>
+                </ul>
+            </div>
+            
+            <div class="player-figure" id="player-figure"></div>
+        </div>
+        
+        <div class="flex flex-col md:flex-row gap-4 w-full justify-center items-center mt-4">
+            <div class="player-info text-center" id="player-stats">
+                <h3 class="text-lg font-bold mb-2">Ойыншының статистикасы</h3>
+                <p>Кәсіп: <span id="player-profession" class="font-semibold"></span></p>
+                <p>Ақша: <span id="player-money" class="font-semibold text-blue-600"></span></p>
+                <p>Денсаулық: <span id="player-health" class="font-semibold text-green-600"></span></p>
+                <p>Уақыт: <span id="player-time" class="font-semibold text-purple-600"></span></p>
+                <p class="mt-2 text-sm text-gray-500">Қайырымдылық кубигі: <span id="charity-rolls" class="font-bold text-yellow-600">0</span></p>
+                <p class="mt-2 text-sm font-bold">Нарық: <span id="market-trend" class="font-bold"></span></p>
+            </div>
+
+            <div class="flex flex-col items-center gap-4">
+                <button id="roll-dice-btn" class="dice-button">Кубик лақтыру</button>
+                <div id="dice-result" class="text-3xl font-bold text-gray-700"></div>
+            </div>
+        </div>
+
+        <!-- Card lists section -->
+        <div class="card-list-container">
+            <div class="card-list">
+                <h3 class="text-xl font-bold mb-4">Кәсіптер</h3>
+                <div id="professions-card-list"></div>
+            </div>
+            <div class="card-list">
+                <h3 class="text-xl font-bold mb-4">Карталар</h3>
+                <div id="life-cards-list"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Profession Selection Modal -->
+    <div id="profession-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2 class="text-2xl font-bold mb-4">Кәсіпті таңдаңыз</h2>
+            <p class="mb-6">Әр кәсіптің бастапқы Ақша, Денсаулық және Уақыт көрсеткіштері әртүрлі болады.</p>
+            <div id="professions-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Profession cards will be inserted here by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Card Display (for events) -->
+    <div id="card-display" class="card-display hidden">
+        <h3 id="card-title" class="text-lg font-bold mb-2"></h3>
+        <p id="card-description" class="text-sm"></p>
+    </div>
+
+    <script>
+        // Ойынның конфигурациясы мен деректері
+        const professions = [
+            { title: "Мұғалім", money: 300, health: 60, time: 70, description: "Тұрақты жалақы, бірақ стресс деңгейі жоғары." },
+            { title: "Бағдарламашы", money: 500, health: 50, time: 60, description: "Жоғары жалақы, бірақ отырықшы өмір салты." },
+            { title: "Дәрігер", money: 450, health: 40, time: 30, description: "Көп жұмыс, жауапкершілік, уақыттың тапшылығы." },
+            { title: "Суретші", money: 150, health: 80, time: 90, description: "Еркін кесте, шығармашылық, бірақ табыс тұрақсыз." },
+            { title: "Құрылысшы", money: 350, health: 70, time: 50, description: "Физикалық жұмыс, тұрақты жалақы." },
+            { title: "Менеджер", money: 600, health: 45, time: 55, description: "Жоғары жауапкершілік, жоғары жалақы." },
+            { title: "Фермер", money: 200, health: 85, time: 80, description: "Ауыл шаруашылығы, еңбекқорлық, таза ауа." },
+            { title: "Кеңесші", money: 700, health: 50, time: 65, description: "Сараптамалық жұмыс, жоғары кіріс." },
+            { title: "Тіс дәрігері", money: 550, health: 45, time: 40, description: "Күрделі жұмыс, жақсы жалақы." },
+            { title: "Блогер", money: 250, health: 75, time: 85, description: "Еркін график, табыс көзі тұрақсыз болуы мүмкін." }
+        ];
+
+        // Ұсақ оқиғалар (Мелкий)
+        const minorLifeCards = [
+            { title: "Көлік жөндеу", description: "Көлігіңіз бұзылды.", moneyChange: -100, healthChange: 0, timeChange: -5 },
+            { title: "Саяхатқа шығу", description: "Достарыңызбен демалысқа шықтыңыз.", moneyChange: -50, healthChange: 15, timeChange: -10 },
+            { title: "Күтпеген сыйақы", description: "Жұмыста сыйақы алдыңыз.", moneyChange: 200, healthChange: 0, timeChange: 0 },
+            { title: "Суық тию", description: "Аурып қалдыңыз.", moneyChange: -20, healthChange: -10, timeChange: -5 },
+            { title: "Кітап оқу", description: "Жаңа білім алдыңыз.", moneyChange: 0, healthChange: 5, timeChange: -5 },
+            { title: "Шұғыл кездесу", description: "Досыңызбен кездесуге уақыт жоғалттыңыз.", moneyChange: 0, healthChange: 0, timeChange: -10 },
+            { title: "Жаңа хобби", description: "Жаңа хобби бастадыңыз, бұл денсаулықты жақсартты.", moneyChange: -20, healthChange: 10, timeChange: 0 },
+            { title: "Үй тазалау", description: "Үйіңізді тазалауға уақыт жұмсадыңыз.", moneyChange: 0, healthChange: 5, timeChange: -5 },
+            { title: "Банкке бару", description: "Банкте ұзақ кезекте тұрдыңыз.", moneyChange: 0, healthChange: -2, timeChange: -5 },
+            { title: "Балабақшадағы жиналыс", description: "Балаңыздың жиналысына қатыстыңыз.", moneyChange: 0, healthChange: -3, timeChange: -5 },
+            { title: "Спорт залына жазылу", description: "Спорт залына жазылып, денсаулығыңызды жақсарттыңыз.", moneyChange: -30, healthChange: 10, timeChange: -5 }
+        ];
+        
+        // Крупный оқиғалар (Мажор)
+        const majorLifeCards = [
+            { title: "Үлкен инвестиция", description: "Нарыққа инвестиция салдыңыз. Нәтижесі нарық жағдайына байланысты.", moneyChange: 0, healthChange: 0, timeChange: -5, isMarketDependent: true, moneyUp: 300, moneyDown: -200 },
+            { title: "Үйлену тойы", description: "Үйлену тойына дайындық.", moneyChange: -250, healthChange: -10, timeChange: -20, isMarketDependent: false },
+            { title: "Мұра", description: "Күтпеген мұра қалды.", moneyChange: 500, healthChange: 0, timeChange: 0, isMarketDependent: false },
+            { title: "Кредит алу", description: "Үй сатып алу үшін кредит алдыңыз.", moneyChange: 400, healthChange: -5, timeChange: -10, isMarketDependent: false },
+            { title: "Кәсіпті ауыстыру", description: "Жаңа кәсіпке ауысып, кірісіңізді арттырдыңыз.", moneyChange: 350, healthChange: 10, timeChange: -5, isMarketDependent: false },
+            { title: "Жоғары оқу орнына түсу", description: "Магистратураға түсіп, біліміңізді жетілдірдіңіз.", moneyChange: -150, healthChange: 15, timeChange: -20, isMarketDependent: false },
+            { title: "Жаңа бизнес ашу", description: "Өз бизнесіңізді аштыңыз. Нарық жағдайына байланысты.", moneyChange: -400, healthChange: -15, timeChange: -30, isMarketDependent: true, moneyUp: 600, moneyDown: -300 },
+            { title: "Патент алу", description: "Жаңа өнімге патент алып, қосымша табыс көзін аштыңыз.", moneyChange: 250, healthChange: 5, timeChange: -10, isMarketDependent: false }
+        ];
+
+        // Кездейсоқ шығындар
+        const randomExpenseCards = [
+            { title: "Коммуналдық төлемдер", description: "Ай сайынғы коммуналдық төлемдер.", moneyChange: -50 },
+            { title: "Телефон жөндеу", description: "Телефоныңыз бұзылып, жөндеуге бердіңіз.", moneyChange: -30 },
+            { title: "Салық төлемі", description: "Кварталдық салық төлемі.", moneyChange: -80 },
+            { title: "Автотұрақ үшін айыппұл", description: "Қате жерге қойылған көлік үшін айыппұл.", moneyChange: -20 },
+            { title: "Дәріхана шығындары", description: "Аурудан кейін дәрі-дәрмек сатып алдыңыз.", moneyChange: -40 },
+            { title: "Күтпеген мерекелік шығындар", description: "Мерекеге байланысты жоспарланбаған шығындар.", moneyChange: -70 }
+        ];
+        
+        // Рынок карталары
+        const marketCards = [
+            { title: "Нарықтың өсуі", description: "Нарық көтеріліп, инвестициялар табысты болды.", trend: 'Өсуде' },
+            { title: "Нарықтың құлдырауы", description: "Нарық төмендеп, активтер құнсызданды.", trend: 'Төмендеуде' },
+            { title: "Тұрақты нарық", description: "Нарықта ешқандай үлкен өзгерістер жоқ.", trend: 'Тұрақты' },
+            { title: "Технологиялық серпіліс", description: "Жаңа технологиялар нарықты көтерді.", trend: 'Өсуде' },
+            { title: "Экономикалық дағдарыс", description: "Экономикалық дағдарыс нарықты төмендетті.", trend: 'Төмендеуде' }
+        ];
+
+        // Ойынның күйі
+        let gameState = {
+            currentPlayer: {
+                profession: null,
+                money: 0,
+                health: 0,
+                time: 0,
+                position: 0,
+                inOuterCircle: false,
+                charityRolls: 0
+            },
+            marketTrend: 'Тұрақты',
+            innerSquares: [ // Ішкі шеңбер - Күнделікті өмір (Rat Race)
+                "Жалақы", "Ұсақ оқиға", "Денсаулық", "Кездейсоқ шығын", "Рынок", "Қайырымдылық",
+                "Кездейсоқ шығын", "Ұсақ оқиға", "Жалақы", "Денсаулық", "Үлкен мүмкіндік", "Форс-мажор", "Ұсақ оқиға"
+            ],
+            outerSquares: [ // Сыртқы шеңбер - Табыс (Financial Freedom)
+                "Табысты инвестиция", "Жеке даму", "Қайырымдылық жоба", "Қосымша бонус", "Тәуекел", "Өсиет жобасы"
+            ],
+            isGameStarted: false
+        };
+
+        // DOM элементтері
+        const professionModal = document.getElementById('profession-modal');
+        const professionsList = document.getElementById('professions-list');
+        const rollDiceBtn = document.getElementById('roll-dice-btn');
+        const diceResultElem = document.getElementById('dice-result');
+        const playerFigure = document.getElementById('player-figure');
+        const cardDisplay = document.getElementById('card-display');
+        const cardTitleElem = document.getElementById('card-title');
+        const cardDescElem = document.getElementById('card-description');
+        const charityRollsElem = document.getElementById('charity-rolls');
+        const marketTrendElem = document.getElementById('market-trend');
+
+        // Ойын тақтасының негізгі элементтері
+        const outerTrack = document.getElementById('outer-track');
+        const innerTrack = document.getElementById('inner-track');
+        const gameBoard = document.getElementById('game-board');
+        const centerContent = document.getElementById('center-content');
+        
+        // Карта тізімдерінің элементтері
+        const professionsCardList = document.getElementById('professions-card-list');
+        const lifeCardsList = document.getElementById('life-cards-list');
+
+        // Шаршыларды жасау және орналастыру функциясы
+        function createSquares(parent, squaresData, isOuter) {
+            const numSquares = squaresData.length;
+            const parentWidth = parent.offsetWidth;
+            const parentHeight = parent.offsetHeight;
+            const squareWidth = 90;
+            const squareHeight = 60;
+            
+            // Remove existing squares to prevent duplicates
+            while(parent.firstChild) {
+                parent.removeChild(parent.firstChild);
+            }
+            
+            const squaresHorizontal = isOuter ? 10 : 8; // Adjust for outer and inner track
+            const squaresVertical = isOuter ? 7 : 5;
+            const horizontalSpace = parentWidth - squareWidth;
+            const verticalSpace = parentHeight - squareHeight;
+
+            for(let i = 0; i < numSquares; i++) {
+                const square = document.createElement('div');
+                square.classList.add('board-square');
+                square.textContent = squaresData[i];
+                square.dataset.index = i;
+                
+                let x, y;
+
+                // Top side (right to left)
+                if (i >= 0 && i < squaresHorizontal) {
+                    x = parentWidth - squareWidth - (i / (squaresHorizontal - 1)) * horizontalSpace;
+                    y = 0;
+                } 
+                // Left side (top to bottom)
+                else if (i >= squaresHorizontal && i < squaresHorizontal + squaresVertical) {
+                    x = 0;
+                    y = ((i - squaresHorizontal) / (squaresVertical - 1)) * verticalSpace;
+                }
+                // Bottom side (left to right)
+                else if (i >= squaresHorizontal + squaresVertical && i < squaresHorizontal * 2 + squaresVertical) {
+                    x = ((i - (squaresHorizontal + squaresVertical)) / (squaresHorizontal - 1)) * horizontalSpace;
+                    y = parentHeight - squareHeight;
+                }
+                // Right side (bottom to top)
+                else {
+                    x = parentWidth - squareWidth;
+                    y = parentHeight - squareHeight - ((i - (squaresHorizontal * 2 + squaresVertical)) / (squaresVertical - 1)) * verticalSpace;
+                }
+                
+                square.style.left = `${x}px`;
+                square.style.top = `${y}px`;
+
+                parent.appendChild(square);
+            }
+        }
+
+
+        // Ойыншының фигурасының орнын жаңарту функциясы
+        function updatePlayerPosition(index) {
+            const currentSquares = gameState.currentPlayer.inOuterCircle ? gameState.outerSquares : gameState.innerSquares;
+            const parentElement = gameState.currentPlayer.inOuterCircle ? outerTrack : innerTrack;
+            const squares = parentElement.querySelectorAll('.board-square');
+            
+            let currentSquarePos = { left: 0, top: 0 };
+            squares.forEach(square => {
+                square.classList.remove('current-pos');
+                if (parseInt(square.dataset.index) === index) {
+                    square.classList.add('current-pos');
+                    currentSquarePos = { left: square.offsetLeft, top: square.offsetTop };
+                }
+            });
+
+            playerFigure.style.left = `${currentSquarePos.left + (squares[0].offsetWidth / 2)}px`;
+            playerFigure.style.top = `${currentSquarePos.top + (squares[0].offsetHeight / 2)}px`;
+        }
+
+        // Кәсіп таңдау функциясы
+        function selectProfession(profession) {
+            gameState.currentPlayer.profession = profession.title;
+            gameState.currentPlayer.money = profession.money;
+            gameState.currentPlayer.health = profession.health;
+            gameState.currentPlayer.time = profession.time;
+            
+            professionModal.classList.add('hidden');
+            gameState.isGameStarted = true;
+            updateUI();
+            rollDiceBtn.disabled = false;
+        }
+
+        // Кәсіп таңдау терезесін көрсету
+        function showProfessionModal() {
+            professionModal.classList.remove('hidden');
+            professionsList.innerHTML = '';
+            professions.forEach(prof => {
+                const card = document.createElement('div');
+                card.classList.add('bg-gray-50', 'p-4', 'rounded-lg', 'shadow-md', 'cursor-pointer', 'hover:bg-blue-100', 'transition-colors');
+                card.innerHTML = `
+                    <h4 class="font-bold text-lg text-blue-700">${prof.title}</h4>
+                    <p class="text-sm text-gray-600 mt-1">${prof.description}</p>
+                    <ul class="text-xs text-left mt-2 space-y-1">
+                        <li>**Бастапқы Ақша:** <span class="font-semibold text-blue-600">${prof.money}</span></li>
+                        <li>**Бастапқы Денсаулық:** <span class="font-semibold text-green-600">${prof.health}</span></li>
+                        <li>**Бастапқы Уақыт:** <span class="font-semibold text-purple-600">${prof.time}</span></li>
+                    </ul>
+                `;
+                card.addEventListener('click', () => selectProfession(prof));
+                professionsList.appendChild(card);
+            });
+        }
+
+        // Ойыншының статистикасын UI-да жаңарту
+        function updateStatsDisplay() {
+            document.getElementById('player-profession').textContent = gameState.currentPlayer.profession;
+            document.getElementById('player-money').textContent = gameState.currentPlayer.money;
+            document.getElementById('player-health').textContent = gameState.currentPlayer.health;
+            document.getElementById('player-time').textContent = gameState.currentPlayer.time;
+            document.getElementById('charity-rolls').textContent = gameState.currentPlayer.charityRolls;
+            
+            // Нарық жағдайы
+            marketTrendElem.textContent = gameState.marketTrend;
+            if (gameState.marketTrend === 'Өсуде') {
+                marketTrendElem.classList.add('text-green-600');
+                marketTrendElem.classList.remove('text-red-600', 'text-gray-600');
+            } else if (gameState.marketTrend === 'Төмендеуде') {
+                marketTrendElem.classList.add('text-red-600');
+                marketTrendElem.classList.remove('text-green-600', 'text-gray-600');
+            } else {
+                marketTrendElem.classList.add('text-gray-600');
+                marketTrendElem.classList.remove('text-green-600', 'text-red-600');
+            }
+        }
+
+        // Карта туралы хабарламаны көрсету
+        function showCard(title, description) {
+            cardTitleElem.textContent = title;
+            cardDescElem.textContent = description;
+            cardDisplay.classList.remove('hidden');
+            setTimeout(() => cardDisplay.classList.add('hidden'), 3000);
+        }
+
+        // Ойыншының сыртқы шеңберге өту шартын тексеру
+        function checkOuterCircleCondition() {
+            const player = gameState.currentPlayer;
+            return player.money >= 700 && player.health >= 70 && player.time >= 70;
+        }
+
+        // Ойыншыны сыртқы шеңберге жылжыту
+        function moveToOuterCircle() {
+            gameState.currentPlayer.inOuterCircle = true;
+            gameState.currentPlayer.position = 0; // Жаңа шеңберге арналған орынды қалпына келтіру
+            
+            // Ауысу анимациясы
+            innerTrack.classList.remove('active');
+            outerTrack.classList.add('active');
+            centerContent.innerHTML = `<h2 class="text-2xl font-bold mb-4 text-green-700">"Табыс" шеңберіне өттіңіз!</h2>`;
+
+            setTimeout(() => {
+                updateUI();
+            }, 500);
+        }
+        
+        // Жұмыстан шығып кету оқиғасын өңдеу
+        function handleForciblyExitEvent() {
+            const newProfIndex = Math.floor(Math.random() * professions.length);
+            const newProf = professions[newProfIndex];
+            gameState.currentPlayer.profession = newProf.title;
+            gameState.currentPlayer.money = newProf.money;
+            gameState.currentPlayer.health = newProf.health;
+            gameState.currentPlayer.time = newProf.time;
+            showCard("Форс-мажор: Жұмыстан шығып кету", `Күтпеген жағдайға байланысты жұмыстан шықтыңыз. Жаңа кәсіп: ${newProf.title}`);
+        }
+
+        // Әр шаршыға арналған логиканы өңдеу
+        function handleSquareLogic(squareName) {
+            const player = gameState.currentPlayer;
+
+            switch (squareName) {
+                case "Жалақы":
+                    const prof = professions.find(p => p.title === player.profession);
+                    player.money += prof.money;
+                    showCard("Жалақы", `Сіз ${prof.money} ұпай алдыңыз.`);
+                    break;
+                case "Ұсақ оқиға":
+                    const minorCard = minorLifeCards[Math.floor(Math.random() * minorLifeCards.length)];
+                    player.money += minorCard.moneyChange;
+                    player.health += minorCard.healthChange;
+                    player.time += minorCard.timeChange;
+                    showCard(minorCard.title, `${minorCard.description} (Ақша: ${minorCard.moneyChange}, Денсаулық: ${minorCard.healthChange}, Уақыт: ${minorCard.timeChange})`);
+                    break;
+                case "Денсаулық":
+                    player.health += 10;
+                    showCard("Денсаулық", "Спортпен айналысып, денсаулықты жақсарттыңыз. +10 денсаулық.");
+                    break;
+                case "Кездейсоқ шығын":
+                    const expenseCard = randomExpenseCards[Math.floor(Math.random() * randomExpenseCards.length)];
+                    player.money += expenseCard.moneyChange;
+                    showCard(expenseCard.title, `${expenseCard.description} (Ақша: ${expenseCard.moneyChange})`);
+                    break;
+                case "Рынок":
+                    const marketCard = marketCards[Math.floor(Math.random() * marketCards.length)];
+                    gameState.marketTrend = marketCard.trend;
+                    showCard(marketCard.title, marketCard.description);
+                    break;
+                case "Қайырымдылық":
+                    if (player.money >= 100) {
+                        player.money -= 100;
+                        gameState.currentPlayer.charityRolls += 3;
+                        showCard("Қайырымдылық", "100 ақша жұмсап, 3 рет екі кубик лақтыру мүмкіндігіне ие болдыңыз.");
+                    } else {
+                        showCard("Қайырымдылық", "Қайырымдылық жасауға ақшаңыз жеткіліксіз.");
+                    }
+                    break;
+                case "Форс-мажор":
+                    handleForciblyExitEvent();
+                    break;
+                case "Үлкен мүмкіндік":
+                    const majorCard = majorLifeCards[Math.floor(Math.random() * majorLifeCards.length)];
+                    let moneyChange = majorCard.moneyChange;
+
+                    if (majorCard.isMarketDependent) {
+                        if (gameState.marketTrend === 'Өсуде') {
+                            moneyChange = majorCard.moneyUp;
+                            showCard(majorCard.title, `${majorCard.description} Нарық өсуде, сіз ${moneyChange} ақша таптыңыз.`);
+                        } else if (gameState.marketTrend === 'Төмендеуде') {
+                            moneyChange = majorCard.moneyDown;
+                            showCard(majorCard.title, `${majorCard.description} Нарық төмендеуде, сіз ${Math.abs(moneyChange)} ақша жоғалттыңыз.`);
+                        } else {
+                            // Тұрақты нарық
+                            showCard(majorCard.title, `${majorCard.description} Нарық тұрақты, ешқандай өзгеріс жоқ.`);
+                        }
+                        player.money += moneyChange;
+                    } else {
+                        player.money += majorCard.moneyChange;
+                        player.health += majorCard.healthChange;
+                        player.time += majorCard.timeChange;
+                        showCard(majorCard.title, `${majorCard.description} (Ақша: ${majorCard.moneyChange}, Денсаулық: ${majorCard.healthChange}, Уақыт: ${majorCard.timeChange})`);
+                    }
+                    break;
+                // Сыртқы шеңбер шаршылары
+                case "Табысты инвестиция":
+                    showCard("Табысты инвестиция", "Табысты жобаға ақша салып, үлкен пайда таптыңыз. +500 ақша.");
+                    player.money += 500;
+                    break;
+                case "Жеке даму":
+                    showCard("Жеке даму", "Біліміңізді жетілдіру курсына жазылдыңыз. +15 денсаулық, +10 уақыт.");
+                    player.health += 15;
+                    player.time += 10;
+                    break;
+                case "Қайырымдылық жоба":
+                    showCard("Қайырымдылық жоба", "Үлкен қайырымдылық жобаға қатысу. Ұпайларға үлкен әсер етеді. +20 денсаулық.");
+                    player.health += 20;
+                    break;
+                case "Қосымша бонус":
+                    showCard("Қосымша бонус", "Сіз бірінші шеңберден табысты өттіңіз! +100 ақша, +10 денсаулық, +10 уақыт.");
+                    player.money += 100;
+                    player.health += 10;
+                    player.time += 10;
+                    break;
+                case "Тәуекел":
+                    showCard("Тәуекел", "Тәуекелді қадам жасап, үлкен табысқа немесе шығынға ұшырауыңыз мүмкін.");
+                    // Тәуекелдің нәтижесі рандомды болады
+                    if (Math.random() > 0.5) {
+                        showCard("Тәуекел", "Сәттілік! Үлкен пайда таптыңыз. +300 ақша.");
+                        player.money += 300;
+                    } else {
+                        showCard("Тәуекел", "Сәтсіздік... Үлкен шығынға ұшырадыңыз. -150 ақша.");
+                        player.money -= 150;
+                    }
+                    break;
+                case "Өсиет жобасы":
+                    showCard("Өсиет жобасы", "Ойынды жеңу үшін орындалатын соңғы мақсат.");
+                    break;
+                default:
+                    showCard("Жаңа жер", "Сіз жаңа шаршыға келдіңіз.");
+            }
+        }
+
+        // Беттегі барлық карталарды көрсету функциясы
+        function displayAllCards() {
+            // Кәсіптерді көрсету
+            professionsCardList.innerHTML = '';
+            professions.forEach(prof => {
+                const card = document.createElement('div');
+                card.classList.add('card-item');
+                card.innerHTML = `
+                    <h4>${prof.title}</h4>
+                    <p>${prof.description}</p>
+                    <ul>
+                        <li>**Бастапқы Ақша:** ${prof.money}</li>
+                        <li>**Бастапқы Денсаулық:** ${prof.health}</li>
+                        <li>**Бастапқы Уақыт:** ${prof.time}</li>
+                    </ul>
+                `;
+                professionsCardList.appendChild(card);
+            });
+
+            // Карталарды көрсету
+            lifeCardsList.innerHTML = `
+                <h5 class="font-semibold text-gray-700 mt-4 mb-2">Ұсақ оқиғалар</h5>
+            `;
+            minorLifeCards.forEach(cardData => {
+                const card = document.createElement('div');
+                card.classList.add('card-item');
+                card.innerHTML = `
+                    <h4>${cardData.title}</h4>
+                    <p>${cardData.description}</p>
+                    <ul>
+                        <li>**Ақша өзгерісі:** ${cardData.moneyChange}</li>
+                        <li>**Денсаулық өзгерісі:** ${cardData.healthChange}</li>
+                        <li>**Уақыт өзгерісі:** ${cardData.timeChange}</li>
+                    </ul>
+                `;
+                lifeCardsList.appendChild(card);
+            });
+            lifeCardsList.innerHTML += `
+                <h5 class="font-semibold text-gray-700 mt-4 mb-2">Үлкен мүмкіндіктер</h5>
+            `;
+            majorLifeCards.forEach(cardData => {
+                const card = document.createElement('div');
+                card.classList.add('card-item');
+                card.innerHTML = `
+                    <h4>${cardData.title}</h4>
+                    <p>${cardData.description}</p>
+                    <ul>
+                        <li>**Ақша өзгерісі:** ${cardData.moneyChange !== 0 ? cardData.moneyChange : `${cardData.moneyUp} (өссе), ${cardData.moneyDown} (төмендесе)`}</li>
+                        <li>**Денсаулық өзгерісі:** ${cardData.healthChange}</li>
+                        <li>**Уақыт өзгерісі:** ${cardData.timeChange}</li>
+                    </ul>
+                `;
+                lifeCardsList.appendChild(card);
+            });
+            lifeCardsList.innerHTML += `
+                <h5 class="font-semibold text-gray-700 mt-4 mb-2">Кездейсоқ шығындар</h5>
+            `;
+            randomExpenseCards.forEach(cardData => {
+                const card = document.createElement('div');
+                card.classList.add('card-item');
+                card.innerHTML = `
+                    <h4>${cardData.title}</h4>
+                    <p>${cardData.description}</p>
+                    <ul>
+                        <li>**Ақша өзгерісі:** ${cardData.moneyChange}</li>
+                    </ul>
+                `;
+                lifeCardsList.appendChild(card);
+            });
+            lifeCardsList.innerHTML += `
+                <h5 class="font-semibold text-gray-700 mt-4 mb-2">Рынок карталары</h5>
+            `;
+            marketCards.forEach(cardData => {
+                const card = document.createElement('div');
+                card.classList.add('card-item');
+                card.innerHTML = `
+                    <h4>${cardData.title}</h4>
+                    <p>${cardData.description}</p>
+                    <ul>
+                        <li>**Нарық жағдайы:** ${cardData.trend}</li>
+                    </ul>
+                `;
+                lifeCardsList.appendChild(card);
+            });
+        }
+
+        // Негізгі ойын циклі функциясы
+        function updateUI() {
+            updateStatsDisplay();
+            
+            // Ойын күйінің өзгерістерін тексеру
+            if (!gameState.currentPlayer.inOuterCircle && checkOuterCircleCondition()) {
+                moveToOuterCircle();
+            }
+        }
+        
+        // Кубик лақтыру оқиғасын тыңдаушы
+        rollDiceBtn.addEventListener('click', () => {
+            const squares = gameState.currentPlayer.inOuterCircle ? gameState.outerSquares : gameState.innerSquares;
+            let roll = 0;
+
+            // Қайырымдылық кубигін тексеру
+            if (gameState.currentPlayer.charityRolls > 0) {
+                const roll1 = Math.floor(Math.random() * 6) + 1;
+                const roll2 = Math.floor(Math.random() * 6) + 1;
+                roll = roll1 + roll2;
+                diceResultElem.textContent = `${roll1} + ${roll2} = ${roll}`;
+                gameState.currentPlayer.charityRolls--;
+            } else {
+                roll = Math.floor(Math.random() * 6) + 1;
+                diceResultElem.textContent = roll;
+            }
+
+            rollDiceBtn.disabled = true;
+
+            const oldPosition = gameState.currentPlayer.position;
+            let currentStep = 0;
+            const interval = setInterval(() => {
+                currentStep++;
+                const newPosition = (oldPosition + currentStep) % squares.length;
+                updatePlayerPosition(newPosition);
+
+                if (currentStep === roll) {
+                    clearInterval(interval);
+                    gameState.currentPlayer.position = (oldPosition + roll) % squares.length;
+                    
+                    if (!gameState.currentPlayer.inOuterCircle && (oldPosition + roll) >= squares.length) {
+                        const prof = professions.find(p => p.title === gameState.currentPlayer.profession);
+                        gameState.currentPlayer.money += prof.money;
+                        showCard("Жалақы", `Сіз бір айналым жасап, ${prof.money} ұпай алдыңыз.`);
+                    }
+
+                    const currentSquareName = squares[gameState.currentPlayer.position];
+                    handleSquareLogic(currentSquareName);
+                    updateUI();
+                    rollDiceBtn.disabled = false;
+                }
+            }, 600); // Анимация ұзақтығы
+        });
+
+        // Ойын тақтасын бастау және ойынды іске қосу
+        window.onload = function() {
+            createSquares(innerTrack, gameState.innerSquares, false);
+            createSquares(outerTrack, gameState.outerSquares, true);
+            innerTrack.classList.add('active');
+            outerTrack.classList.remove('active');
+            rollDiceBtn.disabled = true; // Кәсіп таңдалғанша өшірулі тұрады
+            showProfessionModal();
+            displayAllCards(); // Барлық карталарды бірден көрсету
+        };
+    </script>
+</body>
+</html>
