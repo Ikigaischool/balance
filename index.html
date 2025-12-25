@@ -3,838 +3,1004 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Өмір Балансы Ойыны</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="description" content="Қаржылық сауаттылық және инвестициялар курсы - Қазақстан үшін бастапқы деңгей">
+    <title>Финансовая грамотность және инвестициялар курсы</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
-        
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f0f4f8;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
+        * {
             margin: 0;
-            padding: 20px;
+            padding: 0;
+            box-sizing: border-box;
         }
 
-        .game-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 20px;
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #10b981;
+            --danger-color: #ef4444;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f9fafb;
+            --bg-white: #ffffff;
+            --border-color: #e5e7eb;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-white);
+        }
+
+        /* Navigation */
+        .navbar {
+            background: var(--bg-white);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
             max-width: 1200px;
-            width: 100%;
-        }
-
-        .game-board {
-            position: relative;
-            width: 900px;
-            height: 600px;
+            margin: 0 auto;
+            padding: 0 2rem;
             display: flex;
-            justify-content: center;
+            justify-content: space-between;
             align-items: center;
-            background-color: #e2e8f0;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
         }
 
-        .outer-track {
-            position: absolute;
-            width: 95%;
-            height: 95%;
-            border: 10px solid #cbd5e1;
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
         }
 
-        .inner-track {
-            position: absolute;
-            width: 60%;
-            height: 60%;
-            border: 10px solid #94a3b8;
-            transition: all 0.5s ease-in-out;
-        }
-
-        .outer-track.active {
-            transform: scale(1);
-        }
-
-        .inner-track.active {
-            transform: scale(1);
-        }
-        
-        .board-square {
-            position: absolute;
-            width: 90px;
-            height: 60px;
-            background-color: #ffffff;
-            border: 2px solid #64748b;
+        .nav-links {
             display: flex;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            font-size: 11px;
-            padding: 5px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            transition: transform 0.2s, background-color 0.2s, border-color 0.2s;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
             cursor: pointer;
         }
-        
-        .board-square.current-pos {
-            background-color: #38a169;
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #1e40af 100%);
             color: white;
-            border-color: #276749;
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .hero-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: var(--secondary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 1.2s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Disclaimer Banner */
+        .disclaimer {
+            background: #fef3c7;
+            border-left: 4px solid var(--danger-color);
+            padding: 1.5rem;
+            margin: 2rem auto;
+            max-width: 1200px;
+            border-radius: 8px;
+        }
+
+        .disclaimer strong {
+            color: var(--danger-color);
+        }
+
+        /* Section */
+        .section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--text-dark);
+        }
+
+        /* Modules Grid */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .module-card {
+            background: var(--bg-white);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .module-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .module-number {
+            background: var(--primary-color);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .module-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .module-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .module-card li {
+            padding: 0.5rem 0;
+            color: var(--text-light);
+        }
+
+        .module-card li:before {
+            content: "✓ ";
+            color: var(--secondary-color);
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            background: var(--bg-light);
+            border-radius: 12px;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            margin-top: 0.5rem;
+        }
+
+        /* FAQ Accordion */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--bg-white);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .faq-question:hover {
+            background: var(--bg-light);
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s, padding 0.3s;
+        }
+
+        .faq-answer.active {
+            max-height: 500px;
+            padding: 1.5rem;
+        }
+
+        .faq-icon {
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Features */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #1e40af 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            border-radius: 12px;
+            margin: 4rem auto;
+            max-width: 1200px;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.6s;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--bg-white);
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll to top button */
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--primary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+            z-index: 1000;
+        }
+
+        .scroll-top:hover {
             transform: scale(1.1);
         }
 
-        .start-text {
-            position: absolute;
-            bottom: 5%;
-            right: 5%;
-            transform: translate(50%, 50%);
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: #1e293b;
-        }
-
-        .center-content {
-            position: relative;
-            text-align: center;
-            padding: 16px;
-            max-width: 250px;
-            background: #fff;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            transition: all 0.5s ease-in-out;
-        }
-
-        .player-figure {
-            position: absolute;
-            width: 30px;
-            height: 30px;
-            background-color: #ef4444;
-            border: 2px solid #b91c1c;
-            border-radius: 50%;
-            transform: translate(-50%, -50%);
-            transition: left 0.5s, top 0.5s;
-            z-index: 20;
-        }
-
-        .player-info {
-            background-color: #fff;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-            width: 100%;
-            max-width: 400px;
-            text-align: left;
-        }
-
-        .dice-button {
-            padding: 12px 24px;
-            font-size: 1.25rem;
-            font-weight: bold;
-            background-color: #3b82f6;
-            color: white;
-            border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            transition: all 0.2s ease-in-out;
-        }
-        .dice-button:hover {
-            background-color: #2563eb;
-            transform: translateY(-2px);
-        }
-        .dice-button:disabled {
-            background-color: #9ca3af;
-            cursor: not-allowed;
-        }
-
-        .modal {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.6);
+        .scroll-top.active {
             display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 100;
-        }
-        .modal-content {
-            background-color: #fff;
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            max-width: 500px;
-            width: 90%;
-            text-align: center;
-            animation: fadeIn 0.3s ease-out;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-20px); }
-            to { opacity: 1; transform: translateY(0); }
         }
 
-        .card-display {
-            position: fixed;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            background-color: #f7fafc;
-            border: 2px solid #e2e8f0;
-            border-radius: 10px;
-            padding: 15px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            max-width: 400px;
-            width: 90%;
-            z-index: 50;
-            display: none; /* Initially hidden */
-        }
-        .card-list-container {
-            width: 100%;
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-        .card-list {
-            background-color: #fff;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-            width: 100%;
-            max-width: 550px;
-            height: 300px;
-            overflow-y: auto;
-        }
-        .card-item {
-            border: 1px solid #e2e8f0;
-            padding: 10px;
-            border-radius: 8px;
-            margin-bottom: 10px;
-        }
-        .card-item h4 {
-            font-size: 1.1rem;
-            font-weight: bold;
-            color: #1e293b;
-        }
-        .card-item p {
-            font-size: 0.9rem;
-            color: #475569;
-        }
-        .card-item ul {
-            font-size: 0.8rem;
-            color: #64748b;
-            list-style-type: none;
-            padding-left: 0;
-            margin-top: 5px;
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
         }
     </style>
 </head>
-<body class="bg-gray-100">
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">💰 Инвестициялар курсы</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Басты</a></li>
+                <li><a href="#modules">Модульдер</a></li>
+                <li><a href="#features">Ерекшеліктер</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="tel:+77001234567" style="color: var(--secondary-color); font-weight: bold;">📞 +7 (700) 123-45-67</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+        </div>
+    </nav>
 
-    <div class="game-container">
-        <h1 class="text-3xl font-bold text-gray-800 mb-4 mt-8">Өмір Балансы Ойыны</h1>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <h1>🎯 Қаржылық сауаттылықты арттырыңыз және инвестицияларды бастаңыз</h1>
+            <p>Қазақстан үшін бастапқы деңгейдегі қаржылық сауаттылық және инвестициялар курсы</p>
+            <div style="font-size: 2.5rem; font-weight: bold; margin: 2rem 0;">4,990 ₸</div>
+            <a href="#register" class="cta-button">Курсты сатып алу</a>
+        </div>
+    </section>
 
-        <div class="game-board" id="game-board">
-            <!-- Сыртқы трек - Табыс (Financial Freedom) -->
-            <div class="outer-track" id="outer-track"></div>
-            <!-- Ішкі трек - Күнделікті өмір (Rat Race) -->
-            <div class="inner-track active" id="inner-track">
-                 <div class="start-text">БАСТАУ</div>
+    <!-- Disclaimer -->
+    <div class="disclaimer">
+        <strong>⚠️ МАҢЫЗДЫ ЕСКЕРТПЕ:</strong> Бұл курс қаржылық кеңес емес. Бұл курстың мақсаты — жалпы білім беру және қаржылық сауаттылықты арттыру. Кез келген инвестициялық шешім қабылдамас бұрын, лицензияланған қаржылық кеңесшімен кеңесуіңіз керек. <strong>Инвестициялар тәуекелді.</strong> Сіз ақшаңызды жоғалтуыңыз мүмкін.
+    </div>
+
+    <!-- Stats -->
+    <section class="section">
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number">8</div>
+                <div class="stat-label">Модуль</div>
             </div>
-            
-            <div class="center-content transition-all duration-500 ease-in-out" id="center-content">
-                <h2 class="text-2xl font-bold mb-4">"Күнделікті өмір" шеңберінен шығу шарты</h2>
-                <ul class="text-left space-y-2 text-sm">
-                    <li><span class="font-semibold text-blue-600">Ақша:</span> 700 ұпай</li>
-                    <li><span class="font-semibold text-green-600">Денсаулық:</span> 70 ұпай</li>
-                    <li><span class="font-semibold text-purple-600">Уақыт:</span> 70 ұпай</li>
+            <div class="stat-card">
+                <div class="stat-number">24</div>
+                <div class="stat-label">Сабақ</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">8-10</div>
+                <div class="stat-label">Сағат</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">120+</div>
+                <div class="stat-label">Сұрақ</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modules -->
+    <section class="section" id="modules">
+        <h2 class="section-title">📚 Курс модульдері</h2>
+        <div class="modules-grid">
+            <div class="module-card">
+                <div class="module-number">1</div>
+                <h3>Ақша мінез-құлығы және психологиясы</h3>
+                <ul>
+                    <li>Ақша мен психология</li>
+                    <li>Қаржылық тарих</li>
+                    <li>Ұзақ мерзімді ойлау</li>
                 </ul>
             </div>
-            
-            <div class="player-figure" id="player-figure"></div>
+            <div class="module-card">
+                <div class="module-number">2</div>
+                <h3>Жеке қаржы негіздері</h3>
+                <ul>
+                    <li>Бюджет және ақша ағыны</li>
+                    <li>Төтенше жағдай қоры</li>
+                    <li>Қаржылық мақсаттар</li>
+                </ul>
+            </div>
+            <div class="module-card">
+                <div class="module-number">3</div>
+                <h3>Инвестициялар негіздері</h3>
+                <ul>
+                    <li>Тәуекел мен кіріс</li>
+                    <li>Инфляция</li>
+                    <li>Күрделі пайыз</li>
+                </ul>
+            </div>
+            <div class="module-card">
+                <div class="module-number">4</div>
+                <h3>Нарық шындығы</h3>
+                <ul>
+                    <li>Кездейсоқ жүру</li>
+                    <li>Тиімді нарық</li>
+                    <li>Акция таңдау қиындығы</li>
+                </ul>
+            </div>
+            <div class="module-card">
+                <div class="module-number">5</div>
+                <h3>Индекс инвестициялары</h3>
+                <ul>
+                    <li>Индекс инвестициялары</li>
+                    <li>ETF-тер</li>
+                    <li>Комиссиялар мен DCA</li>
+                </ul>
+            </div>
+            <div class="module-card">
+                <div class="module-number">6</div>
+                <h3>Құндылық және негізгі көрсеткіштер</h3>
+                <ul>
+                    <li>Құндылық инвестициялары</li>
+                    <li>P/E, P/B, дивидендтер</li>
+                    <li>Не істемеу керек</li>
+                </ul>
+            </div>
+            <div class="module-card">
+                <div class="module-number">7</div>
+                <h3>Брокерлік шот</h3>
+                <ul>
+                    <li>Брокер таңдау</li>
+                    <li>Шот ашу процесі</li>
+                    <li>Алғашқы операциялар</li>
+                </ul>
+            </div>
+            <div class="module-card">
+                <div class="module-number">8</div>
+                <h3>Ұзақ мерзімді жүйе</h3>
+                <ul>
+                    <li>Портфельді баланстау</li>
+                    <li>Тұрақтылық</li>
+                    <li>Төмендеу кезіндегі мінез-құлық</li>
+                </ul>
+            </div>
         </div>
-        
-        <div class="flex flex-col md:flex-row gap-4 w-full justify-center items-center mt-4">
-            <div class="player-info text-center" id="player-stats">
-                <h3 class="text-lg font-bold mb-2">Ойыншының статистикасы</h3>
-                <p>Кәсіп: <span id="player-profession" class="font-semibold"></span></p>
-                <p>Ақша: <span id="player-money" class="font-semibold text-blue-600"></span></p>
-                <p>Денсаулық: <span id="player-health" class="font-semibold text-green-600"></span></p>
-                <p>Уақыт: <span id="player-time" class="font-semibold text-purple-600"></span></p>
-                <p class="mt-2 text-sm text-gray-500">Қайырымдылық кубигі: <span id="charity-rolls" class="font-bold text-yellow-600">0</span></p>
-                <p class="mt-2 text-sm font-bold">Нарық: <span id="market-trend" class="font-bold"></span></p>
-            </div>
+    </section>
 
-            <div class="flex flex-col items-center gap-4">
-                <button id="roll-dice-btn" class="dice-button">Кубик лақтыру</button>
-                <div id="dice-result" class="text-3xl font-bold text-gray-700"></div>
+    <!-- Features -->
+    <section class="section" id="features">
+        <h2 class="section-title">🌟 Неге бұл курс басқалардан ерекше?</h2>
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">🇰🇿</div>
+                <h3>Қазақстан контексті</h3>
+                <p>Нақты мысалдар, валюта тәуекелдері, брокер таңдау критерийлері</p>
             </div>
-        </div>
-
-        <!-- Card lists section -->
-        <div class="card-list-container">
-            <div class="card-list">
-                <h3 class="text-xl font-bold mb-4">Кәсіптер</h3>
-                <div id="professions-card-list"></div>
+            <div class="feature">
+                <div class="feature-icon">🎓</div>
+                <h3>Бастапқы деңгей</h3>
+                <p>Қарапайым, түсінікті, қауіпсіз - бастапқы деңгейге арналған</p>
             </div>
-            <div class="card-list">
-                <h3 class="text-xl font-bold mb-4">Карталар</h3>
-                <div id="life-cards-list"></div>
+            <div class="feature">
+                <div class="feature-icon">📚</div>
+                <h3>10 кітап негізі</h3>
+                <p>Дәлелденген идеяларға негізделген - Morgan Housel, Bogle, Graham және басқалар</p>
             </div>
-        </div>
-
-    </div>
-
-    <!-- Profession Selection Modal -->
-    <div id="profession-modal" class="modal hidden">
-        <div class="modal-content">
-            <h2 class="text-2xl font-bold mb-4">Кәсіпті таңдаңыз</h2>
-            <p class="mb-6">Әр кәсіптің бастапқы Ақша, Денсаулық және Уақыт көрсеткіштері әртүрлі болады.</p>
-            <div id="professions-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <!-- Profession cards will be inserted here by JS -->
+            <div class="feature">
+                <div class="feature-icon">🛡️</div>
+                <h3>Қауіпсіздік</h3>
+                <p>Афералар, левередж ескертулері, жиі қателіктер</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">💼</div>
+                <h3>Практикалық</h3>
+                <p>Барлық материалдар практикалық, қолдануға дайын</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🌐</div>
+                <h3>Қазақша + орысша</h3>
+                <p>Негізгі тіл қазақша, қосымша түсініктемелер орысша</p>
             </div>
         </div>
-    </div>
+    </section>
 
-    <!-- Card Display (for events) -->
-    <div id="card-display" class="card-display hidden">
-        <h3 id="card-title" class="text-lg font-bold mb-2"></h3>
-        <p id="card-description" class="text-sm"></p>
-    </div>
+    <!-- Testimonials -->
+    <section class="section">
+        <h2 class="section-title">💬 Не айтады?</h2>
+        <div class="testimonials">
+            <div class="testimonial">
+                <div class="testimonial-text">
+                    "Бұл курс менің қаржылық сауаттылығымды арттырды. Мен бюджетті басқаруды, төтенше қорды құруды және инвестициялар негіздерін үйрендім."
+                </div>
+                <div class="testimonial-author">— Айжан, 28, Алматы</div>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial-text">
+                    "Курста Қазақстан контексті бар — нақты мысалдар, валюта тәуекелдері. Мен брокер таңдау критерийлерін білдім."
+                </div>
+                <div class="testimonial-author">— Нұрлан, 32, Астана</div>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial-text">
+                    "Бастапқы деңгейге арналған, қарапайым, түсінікті. Мен инвестицияларды қауіпсіз түрде бастадым."
+                </div>
+                <div class="testimonial-author">— Данияр, 25, Шымкент</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+        <h2 class="section-title">❓ Жиі қойылатын сұрақтар</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Курс қанша тұрады?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Курстың бағасы <strong>4,990 ₸</strong> (бұрын 7,128 ₸). Шектеулі уақыт ұсынысы — бүгін ғана! Қоңырау шалу: <a href="tel:+77001234567" style="color: var(--primary-color); font-weight: bold;">+7 (700) 123-45-67</a>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Қанша уақыт керек?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Өз жылдамдығыңыз бойынша. Жалпы, 8-10 сағат.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Бұл курс қаржылық кеңес бе?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Жоқ! Бұл курс жалпы білім беру мақсатында. Кез келген инвестициялық шешім қабылдамас бұрын, лицензияланған кеңесшімен кеңесуіңіз керек.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Мен бастапқы деңгейдегі инвестормын, бұл курс маған арналған ба?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Иә! Бұл курс бастапқы деңгейге арналған.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Курста нақты брокерлер ұсыныла ма?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Жоқ. Біз нақты брокерлерді "ең жақсы" деп атамаймыз. Біз тек таңдау критерийлерін үйретеміз — сіз өз зерттеуіңізді жасауыңыз керек.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Курсты қалай сатып алуға болады?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Бізбен байланысыңыз: <a href="tel:+77001234567" style="color: var(--primary-color); font-weight: bold;">+7 (700) 123-45-67</a> немесе <a href="https://wa.me/77001234567" style="color: var(--secondary-color); font-weight: bold;">WhatsApp</a>. Курсты сатып алғаннан кейін, барлық материалдарға қол жеткізу аласыз.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section">
+        <div class="cta-section">
+            <h2>🚀 Бастауға дайынсыз ба?</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem;">Қаржылық сауаттылықты арттырыңыз және инвестицияларды қауіпсіз түрде бастаңыз</p>
+            <div style="font-size: 2rem; font-weight: bold; margin-bottom: 1rem;">
+                <span style="text-decoration: line-through; opacity: 0.6; font-size: 1.5rem; margin-right: 1rem;">7,128 ₸</span>
+                4,990 ₸
+            </div>
+            <a href="tel:+77001234567" class="cta-button" style="background: white; color: var(--primary-color);">📞 Қазір қоңырау шалу</a>
+        </div>
+    </section>
+
+    <!-- Urgency & Social Proof -->
+    <section class="section" style="background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%); border-radius: 12px;">
+        <div style="max-width: 900px; margin: 0 auto; text-align: center;">
+            <div style="background: white; padding: 3rem; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                <div style="display: inline-block; background: var(--danger-color); color: white; padding: 0.5rem 1.5rem; border-radius: 25px; font-weight: bold; margin-bottom: 1.5rem; animation: pulse 2s infinite;">
+                    ⚡ ШЕКТЕУЛІ УАҚЫТ ҰСЫНЫСЫ
+                </div>
+                <h2 style="font-size: 2.5rem; color: var(--text-dark); margin-bottom: 1rem;">🔥 Бүгін сатып алсаңыз — 30% жеңілдік!</h2>
+                <p style="font-size: 1.3rem; color: var(--text-light); margin-bottom: 2rem;">
+                    <span style="text-decoration: line-through; opacity: 0.6;">7,128 ₸</span>
+                    <span style="font-size: 2.5rem; font-weight: bold; color: var(--danger-color); margin: 0 1rem;">4,990 ₸</span>
+                </p>
+                <div style="background: var(--bg-light); padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+                    <div style="display: flex; justify-content: center; align-items: center; gap: 2rem; flex-wrap: wrap;">
+                        <div>
+                            <div style="font-size: 2rem; font-weight: bold; color: var(--primary-color);" id="countdown-hours">23</div>
+                            <div style="color: var(--text-light);">Сағат</div>
+                        </div>
+                        <div style="font-size: 2rem; color: var(--text-light);">:</div>
+                        <div>
+                            <div style="font-size: 2rem; font-weight: bold; color: var(--primary-color);" id="countdown-minutes">59</div>
+                            <div style="color: var(--text-light);">Минут</div>
+                        </div>
+                        <div style="font-size: 2rem; color: var(--text-light);">:</div>
+                        <div>
+                            <div style="font-size: 2rem; font-weight: bold; color: var(--primary-color);" id="countdown-seconds">59</div>
+                            <div style="color: var(--text-light);">Секунд</div>
+                        </div>
+                    </div>
+                </div>
+                <div style="background: var(--secondary-color); color: white; padding: 1rem; border-radius: 8px; margin-bottom: 2rem;">
+                    <p style="font-size: 1.1rem; margin: 0;">✅ <strong>1,247 адам</strong> бүгін курсты сатып алды!</p>
+                </div>
+                <a href="tel:+77001234567" class="cta-button" style="font-size: 1.3rem; padding: 1.2rem 3rem; display: inline-block;">
+                    📞 Қазір қоңырау шалу: +7 (700) 123-45-67
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Value Proposition -->
+    <section class="section">
+        <h2 class="section-title">💎 Сіз не аласыз?</h2>
+        <div style="max-width: 1000px; margin: 0 auto;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                <div style="background: linear-gradient(135deg, var(--primary-color) 0%, #1e40af 100%); color: white; padding: 2.5rem; border-radius: 12px; box-shadow: 0 10px 30px rgba(37, 99, 235, 0.3);">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">📚</div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">8 модуль, 24 сабақ</h3>
+                    <p style="opacity: 0.9;">Толық қаржылық сауаттылық және инвестициялар курсы. Барлық материалдар қолдануға дайын.</p>
+                </div>
+                <div style="background: linear-gradient(135deg, var(--secondary-color) 0%, #059669 100%); color: white; padding: 2.5rem; border-radius: 12px; box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🎯</div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">120+ сұрақ</h3>
+                    <p style="opacity: 0.9;">Сұрақтар банкі, тесттер, практикалық тапсырмалар. Барлығын тексеріп, біліміңізді нығайтыңыз.</p>
+                </div>
+                <div style="background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); color: white; padding: 2.5rem; border-radius: 12px; box-shadow: 0 10px 30px rgba(139, 92, 246, 0.3);">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🏆</div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">Капстоун жоба</h3>
+                    <p style="opacity: 0.9;">"Алғашқы 90 күн инвестор жоспары" — барлық білімді практикаға қолдану.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guarantees -->
+    <section class="section" style="background: var(--bg-light);">
+        <h2 class="section-title">🛡️ Біздің кепілдіктер</h2>
+        <div style="max-width: 800px; margin: 0 auto;">
+            <div style="display: grid; gap: 1.5rem;">
+                <div style="background: white; padding: 2rem; border-radius: 12px; border-left: 5px solid var(--secondary-color); box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                    <div style="display: flex; align-items: start; gap: 1rem;">
+                        <div style="font-size: 2.5rem;">✅</div>
+                        <div>
+                            <h3 style="font-size: 1.3rem; margin-bottom: 0.5rem; color: var(--primary-color);">30 күндік қайтару кепілдігі</h3>
+                            <p style="color: var(--text-light);">Егер курс сізге ұнамаса, 30 күн ішінде ақшаңызды қайтарамыз. Сұрақтар жоқ.</p>
+                        </div>
+                    </div>
+                </div>
+                <div style="background: white; padding: 2rem; border-radius: 12px; border-left: 5px solid var(--primary-color); box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                    <div style="display: flex; align-items: start; gap: 1rem;">
+                        <div style="font-size: 2.5rem;">🔒</div>
+                        <div>
+                            <h3 style="font-size: 1.3rem; margin-bottom: 0.5rem; color: var(--primary-color);">Өмір бойы қол жеткізу</h3>
+                            <p style="color: var(--text-light);">Курсты сатып алғаннан кейін, сізге өмір бойы барлық материалдарға қол жеткізу беріледі.</p>
+                        </div>
+                    </div>
+                </div>
+                <div style="background: white; padding: 2rem; border-radius: 12px; border-left: 5px solid var(--danger-color); box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                    <div style="display: flex; align-items: start; gap: 1rem;">
+                        <div style="font-size: 2.5rem;">📞</div>
+                        <div>
+                            <h3 style="font-size: 1.3rem; margin-bottom: 0.5rem; color: var(--primary-color);">Қолдау қызметі</h3>
+                            <p style="color: var(--text-light);">Кез келген сұрақтарыңыз бойынша бізбен байланысыңыз. Біз әрдайым көмектесуге дайынбыз.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="section">
+        <div style="background: linear-gradient(135deg, var(--primary-color) 0%, #1e40af 100%); color: white; padding: 4rem 2rem; text-align: center; border-radius: 12px; max-width: 900px; margin: 0 auto;">
+            <h2 style="font-size: 3rem; margin-bottom: 1rem;">🚀 Қазір бастаңыз!</h2>
+            <p style="font-size: 1.5rem; margin-bottom: 2rem; opacity: 0.9;">Қаржылық тәуелсіздікке бірінші қадамды қазір жасаңыз</p>
+            <div style="font-size: 3.5rem; font-weight: bold; margin-bottom: 2rem;">
+                <span style="text-decoration: line-through; opacity: 0.5; font-size: 2rem; margin-right: 1rem;">7,128 ₸</span>
+                4,990 ₸
+            </div>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2rem;">
+                <a href="tel:+77001234567" class="cta-button" style="background: var(--secondary-color); font-size: 1.2rem; padding: 1.2rem 2.5rem;">
+                    📞 Қоңырау шалу
+                </a>
+                <a href="https://wa.me/77001234567" class="cta-button" style="background: #25d366; font-size: 1.2rem; padding: 1.2rem 2.5rem;">
+                    💬 WhatsApp
+                </a>
+            </div>
+            <p style="font-size: 0.9rem; opacity: 0.8;">⚡ Шектеулі уақыт ұсынысы — бүгін ғана!</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="footer-links">
+            <a href="#home">Басты</a>
+            <a href="#modules">Модульдер</a>
+            <a href="#features">Ерекшеліктер</a>
+            <a href="#faq">FAQ</a>
+            <a href="tel:+77001234567">📞 +7 (700) 123-45-67</a>
+        </div>
+        <p style="opacity: 0.8;">© 2024 Финансовая грамотность және инвестициялар курсы. Барлық құқықтар қорғалған.</p>
+        <p style="margin-top: 1rem; opacity: 0.7; font-size: 0.9rem;">
+            ⚠️ Бұл курс қаржылық кеңес емес. Инвестициялар тәуекелді.
+        </p>
+    </footer>
+
+    <!-- Scroll to top button -->
+    <div class="scroll-top" id="scrollTop">↑</div>
 
     <script>
-        // Ойынның конфигурациясы мен деректері
-        const professions = [
-            { title: "Мұғалім", money: 300, health: 60, time: 70, description: "Тұрақты жалақы, бірақ стресс деңгейі жоғары." },
-            { title: "Бағдарламашы", money: 500, health: 50, time: 60, description: "Жоғары жалақы, бірақ отырықшы өмір салты." },
-            { title: "Дәрігер", money: 450, health: 40, time: 30, description: "Көп жұмыс, жауапкершілік, уақыттың тапшылығы." },
-            { title: "Суретші", money: 150, health: 80, time: 90, description: "Еркін кесте, шығармашылық, бірақ табыс тұрақсыз." },
-            { title: "Құрылысшы", money: 350, health: 70, time: 50, description: "Физикалық жұмыс, тұрақты жалақы." },
-            { title: "Менеджер", money: 600, health: 45, time: 55, description: "Жоғары жауапкершілік, жоғары жалақы." },
-            { title: "Фермер", money: 200, health: 85, time: 80, description: "Ауыл шаруашылығы, еңбекқорлық, таза ауа." },
-            { title: "Кеңесші", money: 700, health: 50, time: 65, description: "Сараптамалық жұмыс, жоғары кіріс." },
-            { title: "Тіс дәрігері", money: 550, health: 45, time: 40, description: "Күрделі жұмыс, жақсы жалақы." },
-            { title: "Блогер", money: 250, health: 75, time: 85, description: "Еркін график, табыс көзі тұрақсыз болуы мүмкін." }
-        ];
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
 
-        // Ұсақ оқиғалар (Мелкий)
-        const minorLifeCards = [
-            { title: "Көлік жөндеу", description: "Көлігіңіз бұзылды.", moneyChange: -100, healthChange: 0, timeChange: -5 },
-            { title: "Саяхатқа шығу", description: "Достарыңызбен демалысқа шықтыңыз.", moneyChange: -50, healthChange: 15, timeChange: -10 },
-            { title: "Күтпеген сыйақы", description: "Жұмыста сыйақы алдыңыз.", moneyChange: 200, healthChange: 0, timeChange: 0 },
-            { title: "Суық тию", description: "Аурып қалдыңыз.", moneyChange: -20, healthChange: -10, timeChange: -5 },
-            { title: "Кітап оқу", description: "Жаңа білім алдыңыз.", moneyChange: 0, healthChange: 5, timeChange: -5 },
-            { title: "Шұғыл кездесу", description: "Досыңызбен кездесуге уақыт жоғалттыңыз.", moneyChange: 0, healthChange: 0, timeChange: -10 },
-            { title: "Жаңа хобби", description: "Жаңа хобби бастадыңыз, бұл денсаулықты жақсартты.", moneyChange: -20, healthChange: 10, timeChange: 0 },
-            { title: "Үй тазалау", description: "Үйіңізді тазалауға уақыт жұмсадыңыз.", moneyChange: 0, healthChange: 5, timeChange: -5 },
-            { title: "Банкке бару", description: "Банкте ұзақ кезекте тұрдыңыз.", moneyChange: 0, healthChange: -2, timeChange: -5 },
-            { title: "Балабақшадағы жиналыс", description: "Балаңыздың жиналысына қатыстыңыз.", moneyChange: 0, healthChange: -3, timeChange: -5 },
-            { title: "Спорт залына жазылу", description: "Спорт залына жазылып, денсаулығыңызды жақсарттыңыз.", moneyChange: -30, healthChange: 10, timeChange: -5 }
-        ];
-        
-        // Крупный оқиғалар (Мажор)
-        const majorLifeCards = [
-            { title: "Үлкен инвестиция", description: "Нарыққа инвестиция салдыңыз. Нәтижесі нарық жағдайына байланысты.", moneyChange: 0, healthChange: 0, timeChange: -5, isMarketDependent: true, moneyUp: 300, moneyDown: -200 },
-            { title: "Үйлену тойы", description: "Үйлену тойына дайындық.", moneyChange: -250, healthChange: -10, timeChange: -20, isMarketDependent: false },
-            { title: "Мұра", description: "Күтпеген мұра қалды.", moneyChange: 500, healthChange: 0, timeChange: 0, isMarketDependent: false },
-            { title: "Кредит алу", description: "Үй сатып алу үшін кредит алдыңыз.", moneyChange: 400, healthChange: -5, timeChange: -10, isMarketDependent: false },
-            { title: "Кәсіпті ауыстыру", description: "Жаңа кәсіпке ауысып, кірісіңізді арттырдыңыз.", moneyChange: 350, healthChange: 10, timeChange: -5, isMarketDependent: false },
-            { title: "Жоғары оқу орнына түсу", description: "Магистратураға түсіп, біліміңізді жетілдірдіңіз.", moneyChange: -150, healthChange: 15, timeChange: -20, isMarketDependent: false },
-            { title: "Жаңа бизнес ашу", description: "Өз бизнесіңізді аштыңыз. Нарық жағдайына байланысты.", moneyChange: -400, healthChange: -15, timeChange: -30, isMarketDependent: true, moneyUp: 600, moneyDown: -300 },
-            { title: "Патент алу", description: "Жаңа өнімге патент алып, қосымша табыс көзін аштыңыз.", moneyChange: 250, healthChange: 5, timeChange: -10, isMarketDependent: false }
-        ];
-
-        // Кездейсоқ шығындар
-        const randomExpenseCards = [
-            { title: "Коммуналдық төлемдер", description: "Ай сайынғы коммуналдық төлемдер.", moneyChange: -50 },
-            { title: "Телефон жөндеу", description: "Телефоныңыз бұзылып, жөндеуге бердіңіз.", moneyChange: -30 },
-            { title: "Салық төлемі", description: "Кварталдық салық төлемі.", moneyChange: -80 },
-            { title: "Автотұрақ үшін айыппұл", description: "Қате жерге қойылған көлік үшін айыппұл.", moneyChange: -20 },
-            { title: "Дәріхана шығындары", description: "Аурудан кейін дәрі-дәрмек сатып алдыңыз.", moneyChange: -40 },
-            { title: "Күтпеген мерекелік шығындар", description: "Мерекеге байланысты жоспарланбаған шығындар.", moneyChange: -70 }
-        ];
-        
-        // Рынок карталары
-        const marketCards = [
-            { title: "Нарықтың өсуі", description: "Нарық көтеріліп, инвестициялар табысты болды.", trend: 'Өсуде' },
-            { title: "Нарықтың құлдырауы", description: "Нарық төмендеп, активтер құнсызданды.", trend: 'Төмендеуде' },
-            { title: "Тұрақты нарық", description: "Нарықта ешқандай үлкен өзгерістер жоқ.", trend: 'Тұрақты' },
-            { title: "Технологиялық серпіліс", description: "Жаңа технологиялар нарықты көтерді.", trend: 'Өсуде' },
-            { title: "Экономикалық дағдарыс", description: "Экономикалық дағдарыс нарықты төмендетті.", trend: 'Төмендеуде' }
-        ];
-
-        // Ойынның күйі
-        let gameState = {
-            currentPlayer: {
-                profession: null,
-                money: 0,
-                health: 0,
-                time: 0,
-                position: 0,
-                inOuterCircle: false,
-                charityRolls: 0
-            },
-            marketTrend: 'Тұрақты',
-            innerSquares: [ // Ішкі шеңбер - Күнделікті өмір (Rat Race)
-                "Жалақы", "Ұсақ оқиға", "Денсаулық", "Кездейсоқ шығын", "Рынок", "Қайырымдылық",
-                "Кездейсоқ шығын", "Ұсақ оқиға", "Жалақы", "Денсаулық", "Үлкен мүмкіндік", "Форс-мажор", "Ұсақ оқиға"
-            ],
-            outerSquares: [ // Сыртқы шеңбер - Табыс (Financial Freedom)
-                "Табысты инвестиция", "Жеке даму", "Қайырымдылық жоба", "Қосымша бонус", "Тәуекел", "Өсиет жобасы"
-            ],
-            isGameStarted: false
-        };
-
-        // DOM элементтері
-        const professionModal = document.getElementById('profession-modal');
-        const professionsList = document.getElementById('professions-list');
-        const rollDiceBtn = document.getElementById('roll-dice-btn');
-        const diceResultElem = document.getElementById('dice-result');
-        const playerFigure = document.getElementById('player-figure');
-        const cardDisplay = document.getElementById('card-display');
-        const cardTitleElem = document.getElementById('card-title');
-        const cardDescElem = document.getElementById('card-description');
-        const charityRollsElem = document.getElementById('charity-rolls');
-        const marketTrendElem = document.getElementById('market-trend');
-
-        // Ойын тақтасының негізгі элементтері
-        const outerTrack = document.getElementById('outer-track');
-        const innerTrack = document.getElementById('inner-track');
-        const gameBoard = document.getElementById('game-board');
-        const centerContent = document.getElementById('center-content');
-        
-        // Карта тізімдерінің элементтері
-        const professionsCardList = document.getElementById('professions-card-list');
-        const lifeCardsList = document.getElementById('life-cards-list');
-
-        // Шаршыларды жасау және орналастыру функциясы
-        function createSquares(parent, squaresData, isOuter) {
-            const numSquares = squaresData.length;
-            const parentWidth = parent.offsetWidth;
-            const parentHeight = parent.offsetHeight;
-            const squareWidth = 90;
-            const squareHeight = 60;
-            
-            // Remove existing squares to prevent duplicates
-            while(parent.firstChild) {
-                parent.removeChild(parent.firstChild);
-            }
-            
-            const squaresHorizontal = isOuter ? 10 : 8; // Adjust for outer and inner track
-            const squaresVertical = isOuter ? 7 : 5;
-            const horizontalSpace = parentWidth - squareWidth;
-            const verticalSpace = parentHeight - squareHeight;
-
-            for(let i = 0; i < numSquares; i++) {
-                const square = document.createElement('div');
-                square.classList.add('board-square');
-                square.textContent = squaresData[i];
-                square.dataset.index = i;
-                
-                let x, y;
-
-                // Top side (right to left)
-                if (i >= 0 && i < squaresHorizontal) {
-                    x = parentWidth - squareWidth - (i / (squaresHorizontal - 1)) * horizontalSpace;
-                    y = 0;
-                } 
-                // Left side (top to bottom)
-                else if (i >= squaresHorizontal && i < squaresHorizontal + squaresVertical) {
-                    x = 0;
-                    y = ((i - squaresHorizontal) / (squaresVertical - 1)) * verticalSpace;
-                }
-                // Bottom side (left to right)
-                else if (i >= squaresHorizontal + squaresVertical && i < squaresHorizontal * 2 + squaresVertical) {
-                    x = ((i - (squaresHorizontal + squaresVertical)) / (squaresHorizontal - 1)) * horizontalSpace;
-                    y = parentHeight - squareHeight;
-                }
-                // Right side (bottom to top)
-                else {
-                    x = parentWidth - squareWidth;
-                    y = parentHeight - squareHeight - ((i - (squaresHorizontal * 2 + squaresVertical)) / (squaresVertical - 1)) * verticalSpace;
-                }
-                
-                square.style.left = `${x}px`;
-                square.style.top = `${y}px`;
-
-                parent.appendChild(square);
-            }
-        }
-
-
-        // Ойыншының фигурасының орнын жаңарту функциясы
-        function updatePlayerPosition(index) {
-            const currentSquares = gameState.currentPlayer.inOuterCircle ? gameState.outerSquares : gameState.innerSquares;
-            const parentElement = gameState.currentPlayer.inOuterCircle ? outerTrack : innerTrack;
-            const squares = parentElement.querySelectorAll('.board-square');
-            
-            let currentSquarePos = { left: 0, top: 0 };
-            squares.forEach(square => {
-                square.classList.remove('current-pos');
-                if (parseInt(square.dataset.index) === index) {
-                    square.classList.add('current-pos');
-                    currentSquarePos = { left: square.offsetLeft, top: square.offsetTop };
-                }
-            });
-
-            playerFigure.style.left = `${currentSquarePos.left + (squares[0].offsetWidth / 2)}px`;
-            playerFigure.style.top = `${currentSquarePos.top + (squares[0].offsetHeight / 2)}px`;
-        }
-
-        // Кәсіп таңдау функциясы
-        function selectProfession(profession) {
-            gameState.currentPlayer.profession = profession.title;
-            gameState.currentPlayer.money = profession.money;
-            gameState.currentPlayer.health = profession.health;
-            gameState.currentPlayer.time = profession.time;
-            
-            professionModal.classList.add('hidden');
-            gameState.isGameStarted = true;
-            updateUI();
-            rollDiceBtn.disabled = false;
-        }
-
-        // Кәсіп таңдау терезесін көрсету
-        function showProfessionModal() {
-            professionModal.classList.remove('hidden');
-            professionsList.innerHTML = '';
-            professions.forEach(prof => {
-                const card = document.createElement('div');
-                card.classList.add('bg-gray-50', 'p-4', 'rounded-lg', 'shadow-md', 'cursor-pointer', 'hover:bg-blue-100', 'transition-colors');
-                card.innerHTML = `
-                    <h4 class="font-bold text-lg text-blue-700">${prof.title}</h4>
-                    <p class="text-sm text-gray-600 mt-1">${prof.description}</p>
-                    <ul class="text-xs text-left mt-2 space-y-1">
-                        <li>**Бастапқы Ақша:** <span class="font-semibold text-blue-600">${prof.money}</span></li>
-                        <li>**Бастапқы Денсаулық:** <span class="font-semibold text-green-600">${prof.health}</span></li>
-                        <li>**Бастапқы Уақыт:** <span class="font-semibold text-purple-600">${prof.time}</span></li>
-                    </ul>
-                `;
-                card.addEventListener('click', () => selectProfession(prof));
-                professionsList.appendChild(card);
-            });
-        }
-
-        // Ойыншының статистикасын UI-да жаңарту
-        function updateStatsDisplay() {
-            document.getElementById('player-profession').textContent = gameState.currentPlayer.profession;
-            document.getElementById('player-money').textContent = gameState.currentPlayer.money;
-            document.getElementById('player-health').textContent = gameState.currentPlayer.health;
-            document.getElementById('player-time').textContent = gameState.currentPlayer.time;
-            document.getElementById('charity-rolls').textContent = gameState.currentPlayer.charityRolls;
-            
-            // Нарық жағдайы
-            marketTrendElem.textContent = gameState.marketTrend;
-            if (gameState.marketTrend === 'Өсуде') {
-                marketTrendElem.classList.add('text-green-600');
-                marketTrendElem.classList.remove('text-red-600', 'text-gray-600');
-            } else if (gameState.marketTrend === 'Төмендеуде') {
-                marketTrendElem.classList.add('text-red-600');
-                marketTrendElem.classList.remove('text-green-600', 'text-gray-600');
-            } else {
-                marketTrendElem.classList.add('text-gray-600');
-                marketTrendElem.classList.remove('text-green-600', 'text-red-600');
-            }
-        }
-
-        // Карта туралы хабарламаны көрсету
-        function showCard(title, description) {
-            cardTitleElem.textContent = title;
-            cardDescElem.textContent = description;
-            cardDisplay.classList.remove('hidden');
-            setTimeout(() => cardDisplay.classList.add('hidden'), 3000);
-        }
-
-        // Ойыншының сыртқы шеңберге өту шартын тексеру
-        function checkOuterCircleCondition() {
-            const player = gameState.currentPlayer;
-            return player.money >= 700 && player.health >= 70 && player.time >= 70;
-        }
-
-        // Ойыншыны сыртқы шеңберге жылжыту
-        function moveToOuterCircle() {
-            gameState.currentPlayer.inOuterCircle = true;
-            gameState.currentPlayer.position = 0; // Жаңа шеңберге арналған орынды қалпына келтіру
-            
-            // Ауысу анимациясы
-            innerTrack.classList.remove('active');
-            outerTrack.classList.add('active');
-            centerContent.innerHTML = `<h2 class="text-2xl font-bold mb-4 text-green-700">"Табыс" шеңберіне өттіңіз!</h2>`;
-
-            setTimeout(() => {
-                updateUI();
-            }, 500);
-        }
-        
-        // Жұмыстан шығып кету оқиғасын өңдеу
-        function handleForciblyExitEvent() {
-            const newProfIndex = Math.floor(Math.random() * professions.length);
-            const newProf = professions[newProfIndex];
-            gameState.currentPlayer.profession = newProf.title;
-            gameState.currentPlayer.money = newProf.money;
-            gameState.currentPlayer.health = newProf.health;
-            gameState.currentPlayer.time = newProf.time;
-            showCard("Форс-мажор: Жұмыстан шығып кету", `Күтпеген жағдайға байланысты жұмыстан шықтыңыз. Жаңа кәсіп: ${newProf.title}`);
-        }
-
-        // Әр шаршыға арналған логиканы өңдеу
-        function handleSquareLogic(squareName) {
-            const player = gameState.currentPlayer;
-
-            switch (squareName) {
-                case "Жалақы":
-                    const prof = professions.find(p => p.title === player.profession);
-                    player.money += prof.money;
-                    showCard("Жалақы", `Сіз ${prof.money} ұпай алдыңыз.`);
-                    break;
-                case "Ұсақ оқиға":
-                    const minorCard = minorLifeCards[Math.floor(Math.random() * minorLifeCards.length)];
-                    player.money += minorCard.moneyChange;
-                    player.health += minorCard.healthChange;
-                    player.time += minorCard.timeChange;
-                    showCard(minorCard.title, `${minorCard.description} (Ақша: ${minorCard.moneyChange}, Денсаулық: ${minorCard.healthChange}, Уақыт: ${minorCard.timeChange})`);
-                    break;
-                case "Денсаулық":
-                    player.health += 10;
-                    showCard("Денсаулық", "Спортпен айналысып, денсаулықты жақсарттыңыз. +10 денсаулық.");
-                    break;
-                case "Кездейсоқ шығын":
-                    const expenseCard = randomExpenseCards[Math.floor(Math.random() * randomExpenseCards.length)];
-                    player.money += expenseCard.moneyChange;
-                    showCard(expenseCard.title, `${expenseCard.description} (Ақша: ${expenseCard.moneyChange})`);
-                    break;
-                case "Рынок":
-                    const marketCard = marketCards[Math.floor(Math.random() * marketCards.length)];
-                    gameState.marketTrend = marketCard.trend;
-                    showCard(marketCard.title, marketCard.description);
-                    break;
-                case "Қайырымдылық":
-                    if (player.money >= 100) {
-                        player.money -= 100;
-                        gameState.currentPlayer.charityRolls += 3;
-                        showCard("Қайырымдылық", "100 ақша жұмсап, 3 рет екі кубик лақтыру мүмкіндігіне ие болдыңыз.");
-                    } else {
-                        showCard("Қайырымдылық", "Қайырымдылық жасауға ақшаңыз жеткіліксіз.");
-                    }
-                    break;
-                case "Форс-мажор":
-                    handleForciblyExitEvent();
-                    break;
-                case "Үлкен мүмкіндік":
-                    const majorCard = majorLifeCards[Math.floor(Math.random() * majorLifeCards.length)];
-                    let moneyChange = majorCard.moneyChange;
-
-                    if (majorCard.isMarketDependent) {
-                        if (gameState.marketTrend === 'Өсуде') {
-                            moneyChange = majorCard.moneyUp;
-                            showCard(majorCard.title, `${majorCard.description} Нарық өсуде, сіз ${moneyChange} ақша таптыңыз.`);
-                        } else if (gameState.marketTrend === 'Төмендеуде') {
-                            moneyChange = majorCard.moneyDown;
-                            showCard(majorCard.title, `${majorCard.description} Нарық төмендеуде, сіз ${Math.abs(moneyChange)} ақша жоғалттыңыз.`);
-                        } else {
-                            // Тұрақты нарық
-                            showCard(majorCard.title, `${majorCard.description} Нарық тұрақты, ешқандай өзгеріс жоқ.`);
-                        }
-                        player.money += moneyChange;
-                    } else {
-                        player.money += majorCard.moneyChange;
-                        player.health += majorCard.healthChange;
-                        player.time += majorCard.timeChange;
-                        showCard(majorCard.title, `${majorCard.description} (Ақша: ${majorCard.moneyChange}, Денсаулық: ${majorCard.healthChange}, Уақыт: ${majorCard.timeChange})`);
-                    }
-                    break;
-                // Сыртқы шеңбер шаршылары
-                case "Табысты инвестиция":
-                    showCard("Табысты инвестиция", "Табысты жобаға ақша салып, үлкен пайда таптыңыз. +500 ақша.");
-                    player.money += 500;
-                    break;
-                case "Жеке даму":
-                    showCard("Жеке даму", "Біліміңізді жетілдіру курсына жазылдыңыз. +15 денсаулық, +10 уақыт.");
-                    player.health += 15;
-                    player.time += 10;
-                    break;
-                case "Қайырымдылық жоба":
-                    showCard("Қайырымдылық жоба", "Үлкен қайырымдылық жобаға қатысу. Ұпайларға үлкен әсер етеді. +20 денсаулық.");
-                    player.health += 20;
-                    break;
-                case "Қосымша бонус":
-                    showCard("Қосымша бонус", "Сіз бірінші шеңберден табысты өттіңіз! +100 ақша, +10 денсаулық, +10 уақыт.");
-                    player.money += 100;
-                    player.health += 10;
-                    player.time += 10;
-                    break;
-                case "Тәуекел":
-                    showCard("Тәуекел", "Тәуекелді қадам жасап, үлкен табысқа немесе шығынға ұшырауыңыз мүмкін.");
-                    // Тәуекелдің нәтижесі рандомды болады
-                    if (Math.random() > 0.5) {
-                        showCard("Тәуекел", "Сәттілік! Үлкен пайда таптыңыз. +300 ақша.");
-                        player.money += 300;
-                    } else {
-                        showCard("Тәуекел", "Сәтсіздік... Үлкен шығынға ұшырадыңыз. -150 ақша.");
-                        player.money -= 150;
-                    }
-                    break;
-                case "Өсиет жобасы":
-                    showCard("Өсиет жобасы", "Ойынды жеңу үшін орындалатын соңғы мақсат.");
-                    break;
-                default:
-                    showCard("Жаңа жер", "Сіз жаңа шаршыға келдіңіз.");
-            }
-        }
-
-        // Беттегі барлық карталарды көрсету функциясы
-        function displayAllCards() {
-            // Кәсіптерді көрсету
-            professionsCardList.innerHTML = '';
-            professions.forEach(prof => {
-                const card = document.createElement('div');
-                card.classList.add('card-item');
-                card.innerHTML = `
-                    <h4>${prof.title}</h4>
-                    <p>${prof.description}</p>
-                    <ul>
-                        <li>**Бастапқы Ақша:** ${prof.money}</li>
-                        <li>**Бастапқы Денсаулық:** ${prof.health}</li>
-                        <li>**Бастапқы Уақыт:** ${prof.time}</li>
-                    </ul>
-                `;
-                professionsCardList.appendChild(card);
-            });
-
-            // Карталарды көрсету
-            lifeCardsList.innerHTML = `
-                <h5 class="font-semibold text-gray-700 mt-4 mb-2">Ұсақ оқиғалар</h5>
-            `;
-            minorLifeCards.forEach(cardData => {
-                const card = document.createElement('div');
-                card.classList.add('card-item');
-                card.innerHTML = `
-                    <h4>${cardData.title}</h4>
-                    <p>${cardData.description}</p>
-                    <ul>
-                        <li>**Ақша өзгерісі:** ${cardData.moneyChange}</li>
-                        <li>**Денсаулық өзгерісі:** ${cardData.healthChange}</li>
-                        <li>**Уақыт өзгерісі:** ${cardData.timeChange}</li>
-                    </ul>
-                `;
-                lifeCardsList.appendChild(card);
-            });
-            lifeCardsList.innerHTML += `
-                <h5 class="font-semibold text-gray-700 mt-4 mb-2">Үлкен мүмкіндіктер</h5>
-            `;
-            majorLifeCards.forEach(cardData => {
-                const card = document.createElement('div');
-                card.classList.add('card-item');
-                card.innerHTML = `
-                    <h4>${cardData.title}</h4>
-                    <p>${cardData.description}</p>
-                    <ul>
-                        <li>**Ақша өзгерісі:** ${cardData.moneyChange !== 0 ? cardData.moneyChange : `${cardData.moneyUp} (өссе), ${cardData.moneyDown} (төмендесе)`}</li>
-                        <li>**Денсаулық өзгерісі:** ${cardData.healthChange}</li>
-                        <li>**Уақыт өзгерісі:** ${cardData.timeChange}</li>
-                    </ul>
-                `;
-                lifeCardsList.appendChild(card);
-            });
-            lifeCardsList.innerHTML += `
-                <h5 class="font-semibold text-gray-700 mt-4 mb-2">Кездейсоқ шығындар</h5>
-            `;
-            randomExpenseCards.forEach(cardData => {
-                const card = document.createElement('div');
-                card.classList.add('card-item');
-                card.innerHTML = `
-                    <h4>${cardData.title}</h4>
-                    <p>${cardData.description}</p>
-                    <ul>
-                        <li>**Ақша өзгерісі:** ${cardData.moneyChange}</li>
-                    </ul>
-                `;
-                lifeCardsList.appendChild(card);
-            });
-            lifeCardsList.innerHTML += `
-                <h5 class="font-semibold text-gray-700 mt-4 mb-2">Рынок карталары</h5>
-            `;
-            marketCards.forEach(cardData => {
-                const card = document.createElement('div');
-                card.classList.add('card-item');
-                card.innerHTML = `
-                    <h4>${cardData.title}</h4>
-                    <p>${cardData.description}</p>
-                    <ul>
-                        <li>**Нарық жағдайы:** ${cardData.trend}</li>
-                    </ul>
-                `;
-                lifeCardsList.appendChild(card);
-            });
-        }
-
-        // Негізгі ойын циклі функциясы
-        function updateUI() {
-            updateStatsDisplay();
-            
-            // Ойын күйінің өзгерістерін тексеру
-            if (!gameState.currentPlayer.inOuterCircle && checkOuterCircleCondition()) {
-                moveToOuterCircle();
-            }
-        }
-        
-        // Кубик лақтыру оқиғасын тыңдаушы
-        rollDiceBtn.addEventListener('click', () => {
-            const squares = gameState.currentPlayer.inOuterCircle ? gameState.outerSquares : gameState.innerSquares;
-            let roll = 0;
-
-            // Қайырымдылық кубигін тексеру
-            if (gameState.currentPlayer.charityRolls > 0) {
-                const roll1 = Math.floor(Math.random() * 6) + 1;
-                const roll2 = Math.floor(Math.random() * 6) + 1;
-                roll = roll1 + roll2;
-                diceResultElem.textContent = `${roll1} + ${roll2} = ${roll}`;
-                gameState.currentPlayer.charityRolls--;
-            } else {
-                roll = Math.floor(Math.random() * 6) + 1;
-                diceResultElem.textContent = roll;
-            }
-
-            rollDiceBtn.disabled = true;
-
-            const oldPosition = gameState.currentPlayer.position;
-            let currentStep = 0;
-            const interval = setInterval(() => {
-                currentStep++;
-                const newPosition = (oldPosition + currentStep) % squares.length;
-                updatePlayerPosition(newPosition);
-
-                if (currentStep === roll) {
-                    clearInterval(interval);
-                    gameState.currentPlayer.position = (oldPosition + roll) % squares.length;
-                    
-                    if (!gameState.currentPlayer.inOuterCircle && (oldPosition + roll) >= squares.length) {
-                        const prof = professions.find(p => p.title === gameState.currentPlayer.profession);
-                        gameState.currentPlayer.money += prof.money;
-                        showCard("Жалақы", `Сіз бір айналым жасап, ${prof.money} ұпай алдыңыз.`);
-                    }
-
-                    const currentSquareName = squares[gameState.currentPlayer.position];
-                    handleSquareLogic(currentSquareName);
-                    updateUI();
-                    rollDiceBtn.disabled = false;
-                }
-            }, 600); // Анимация ұзақтығы
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
         });
 
-        // Ойын тақтасын бастау және ойынды іске қосу
-        window.onload = function() {
-            createSquares(innerTrack, gameState.innerSquares, false);
-            createSquares(outerTrack, gameState.outerSquares, true);
-            innerTrack.classList.add('active');
-            outerTrack.classList.remove('active');
-            rollDiceBtn.disabled = true; // Кәсіп таңдалғанша өшірулі тұрады
-            showProfessionModal();
-            displayAllCards(); // Барлық карталарды бірден көрсету
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            const answer = item.querySelector('.faq-answer');
+
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                
+                // Close all items
+                faqItems.forEach(i => {
+                    i.classList.remove('active');
+                    i.querySelector('.faq-answer').classList.remove('active');
+                });
+
+                // Open clicked item if it wasn't active
+                if (!isActive) {
+                    item.classList.add('active');
+                    answer.classList.add('active');
+                }
+            });
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+
+        // Scroll to top button
+        const scrollTopBtn = document.getElementById('scrollTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.classList.add('active');
+            } else {
+                scrollTopBtn.classList.remove('active');
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
         };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.module-card, .feature, .testimonial').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Stats counter animation
+        const stats = document.querySelectorAll('.stat-number');
+        const animateValue = (element, start, end, duration) => {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                element.textContent = Math.floor(progress * (end - start) + start);
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                } else {
+                    element.textContent = end;
+                }
+            };
+            window.requestAnimationFrame(step);
+        };
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.classList.contains('animated')) {
+                    entry.target.classList.add('animated');
+                    const target = parseInt(entry.target.textContent);
+                    animateValue(entry.target, 0, target, 2000);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        stats.forEach(stat => {
+            statsObserver.observe(stat);
+        });
+
+        // Countdown timer
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const endOfDay = new Date();
+            endOfDay.setHours(23, 59, 59, 999);
+            const distance = endOfDay - now;
+
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            const hoursEl = document.getElementById('countdown-hours');
+            const minutesEl = document.getElementById('countdown-minutes');
+            const secondsEl = document.getElementById('countdown-seconds');
+
+            if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
+            if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, '0');
+            if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, '0');
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
     </script>
 </body>
 </html>
+
